@@ -42,6 +42,22 @@ func _fences_three() -> Dictionary:
 	return fences
 
 
+func _fences_four() -> Dictionary:
+	var fences: Dictionary = {}
+	_add_v(fences, 4, 0, 9)
+	_add_v(fences, 8, 0, 9)
+	_add_h(fences, 5, 8, 11)
+	return fences
+
+
+func _fences_five() -> Dictionary:
+	var fences: Dictionary = {}
+	_add_v(fences, 2, 0, 9)
+	_add_v(fences, 7, 0, 9)
+	_add_v(fences, 10, 0, 9)
+	return fences
+
+
 func test_no_fences_is_one_shared_plot() -> void:
 	var level: Dictionary = SurveyData.levels()[0]
 	var components := SurveySolver.components({}, level)
@@ -89,6 +105,32 @@ func test_third_will_solution() -> void:
 	assert_eq(int(result["areas"]["green"]), 36)
 	assert_eq(int(result["areas"]["blue"]), 12)
 	assert_eq(int(result["areas"]["yellow"]), 12)
+
+
+func test_fourth_will_solution() -> void:
+	var level: Dictionary = SurveyData.levels()[3]
+	var fences := _fences_four()
+	for key in fences.keys():
+		assert_true(SurveySolver.is_placeable_edge(key, level), "edge blocked: %s" % str(key))
+	var result := SurveySolver.seal(fences, level, SurveyData.targets(level))
+	assert_true(bool(result["ok"]), str(result["message"]))
+	assert_eq(int(result["areas"]["red"]), 40)
+	assert_eq(int(result["areas"]["green"]), 40)
+	assert_eq(int(result["areas"]["blue"]), 20)
+	assert_eq(int(result["areas"]["yellow"]), 20)
+
+
+func test_fifth_will_solution() -> void:
+	var level: Dictionary = SurveyData.levels()[4]
+	var fences := _fences_five()
+	for key in fences.keys():
+		assert_true(SurveySolver.is_placeable_edge(key, level), "edge blocked: %s" % str(key))
+	var result := SurveySolver.seal(fences, level, SurveyData.targets(level))
+	assert_true(bool(result["ok"]), str(result["message"]))
+	assert_eq(int(result["areas"]["red"]), 20)
+	assert_eq(int(result["areas"]["green"]), 50)
+	assert_eq(int(result["areas"]["blue"]), 30)
+	assert_eq(int(result["areas"]["yellow"]), 20)
 
 
 func test_wrong_area_is_reported() -> void:

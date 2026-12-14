@@ -6,6 +6,7 @@
 - 엔진: Godot 4.8 (GL Compatibility)
 - 화면: 1280×720, 가로 / 데스크톱·태블릿·웹 목표
 - 언어: 한국어
+- 웹에서 실행: <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>
 
 ## 실행
 
@@ -15,6 +16,15 @@ GODOT="/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot"
 ```
 
 에디터에서 열려면 같은 경로에 `--editor`를 붙입니다.
+
+## 웹 빌드
+
+- 공개 주소: <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>
+- 로컬 산출물: `build/web/` (저장소에는 `gh-pages` 브랜치의 `/royal-banquet/`로 배포)
+- 빌드: `python3 tools/build_web.py --only royal-banquet` (상위 `claw-and-blade` 폴더에서)
+- 배포: `bash tools/deploy_pages.sh` (네 개의 깃발은 루트, 왕의 만찬은 `/royal-banquet/`)
+- 릴리스 사본에서 `addons/godot_ai`와 `_mcp_game_helper`를 제거하고, 폰트를 게임 문자열 301자로 서브셋(167KB), 음악을 OGG(180KB)로 바꿉니다. `index.pck` 1.26MB, 전체 gzip 약 10.32MB.
+- 웹 확인: 타이틀 → 1상 빵 2·고기 1·포도 2 → `봉사하기` ★★★ → 2상(손님 8명) 전환.
 
 ## 조작
 
@@ -40,8 +50,9 @@ GODOT="/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot"
 - Godot 4.8 · godot-ai 4.6.1 MCP (`addons/godot_ai`, 에디터에서 연결).
 - 자동 테스트 15개 통과: 조리법 9, 상 데이터 5, 폰트 1 (`tests/`).
 - 자가 QA: 타이틀 → 3개 상 → 9별 결과, 실패/타임아웃/힌트/설정/다시 차리기.
-- 아직 외부 3~5인 테스트와 웹 빌드는 하지 않았습니다.
-- 출시 전: `addons/godot_ai`와 `_mcp_game_helper` 오토로드 제거, 폰트 서브셋, 음악 OGG 변환.
+- 웹 빌드·공개 배포 완료(위 주소). 소리는 자동화 환경에서 귀로 확인하지 않았습니다.
+- 아직 외부 3~5인 플레이 테스트는 하지 않았습니다.
+- 릴리스 정리(애드온/MCP 제거, 폰트 서브셋, 음악 OGG)는 `tools/build_web.py`가 처리합니다.
 
 ## 폴더
 

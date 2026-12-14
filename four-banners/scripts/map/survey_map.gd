@@ -16,6 +16,10 @@ const MAP_SIZE := Vector2(COLS * TILE, ROWS * TILE)
 const INVALID_EDGE := Vector3i(-1, -1, -1)
 const INVALID_TILE := Vector2i(-1, -1)
 const EDGE_HIT := 27.0
+## Hover colours are deliberately not red: red means "error" elsewhere.
+const HOVER_ADD := Color(0.98, 0.82, 0.38, 0.96)
+const HOVER_REMOVE := Color(1.0, 0.72, 0.36, 0.98)
+const HOVER_REMOVE_INNER := Color(1.0, 0.94, 0.78, 0.95)
 
 var level: Dictionary = {}
 var fences: Dictionary = {}
@@ -382,6 +386,10 @@ func _build_houses() -> void:
 		house.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		house.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_houses.add_child(house)
+		var badge := EmblemBadge.new()
+		badge.setup(str(heir["id"]), 28.0)
+		badge.position = Vector2(tile.x * TILE + 50, tile.y * TILE + 160)
+		_houses.add_child(badge)
 
 
 
@@ -434,8 +442,12 @@ func draw_over(canvas: Control) -> void:
 		_draw_fence(canvas, key)
 	if _hover_edge != INVALID_EDGE:
 		var points := SurveySolver.edge_points(_hover_edge)
-		var hover_color := Color(0.98, 0.75, 0.35, 0.9) if not fences.has(_hover_edge) else Color(0.9, 0.35, 0.28, 0.9)
-		canvas.draw_line(points[0], points[1], hover_color, 7.0)
+		if fences.has(_hover_edge):
+			# Existing fence: warm orange + cream core reads as "remove", not error.
+			canvas.draw_line(points[0], points[1], HOVER_REMOVE, 8.0)
+			canvas.draw_line(points[0], points[1], HOVER_REMOVE_INNER, 2.5)
+		else:
+			canvas.draw_line(points[0], points[1], HOVER_ADD, 7.0)
 	if mode == "measure" and _hover_tile != INVALID_TILE:
 		canvas.draw_rect(
 			Rect2(Vector2(_hover_tile.x * TILE, _hover_tile.y * TILE), Vector2(TILE, TILE)),
@@ -454,7 +466,7 @@ func _draw_keyboard_cursor(canvas: Control) -> void:
 	if mode == "measure":
 		return
 	var font := UI.bold()
-	var label_size := UI.s(12)
+	var label_size := UI.s(14)
 	if keyboard_tile.y > 0:
 		var north_key := SurveySolver.hkey(keyboard_tile.x, keyboard_tile.y)
 		if SurveySolver.is_placeable_edge(north_key, level):

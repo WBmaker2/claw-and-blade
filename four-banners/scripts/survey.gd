@@ -44,6 +44,7 @@ var _hint_button: Button
 var _hint_ring: PulseRing
 var _pause_menu: PauseMenu
 var _settings: SettingsPanel
+var _record_panel: RecordPanel
 
 var _seal_panel: Control
 var _seal_title: Label
@@ -72,6 +73,7 @@ func _ready() -> void:
 	_build_feedback()
 	_build_modals()
 	GameState.settings_changed.connect(_on_settings_changed)
+	PlayLog.begin_run(GameState.settings, SurveyData.max_stars())
 	_start_level(0)
 	Audio.play_music()
 
@@ -134,18 +136,19 @@ func _build_top_bar() -> void:
 	add_child(bottom)
 
 	_fence_label = UI.label("울타리 0개", 14, UI.CREAM, false)
-	_fence_label.position = Vector2(16, 690)
-	_fence_label.size = Vector2(110, 20)
+	_fence_label.position = Vector2(14, 9)
+	_fence_label.size = Vector2(104, 22)
 	bottom.add_child(_fence_label)
 
 	_ink_label = UI.label("잉크 3 / 3", 14, UI.GOLD_LIGHT, false)
-	_ink_label.position = Vector2(136, 690)
-	_ink_label.size = Vector2(120, 20)
+	_ink_label.position = Vector2(116, 9)
+	_ink_label.size = Vector2(112, 22)
 	bottom.add_child(_ink_label)
 
-	_bottom_hint = UI.label("바깥 경계는 이미 울타리예요. 안쪽 경계를 클릭하세요", 13, UI.MUTED, false)
-	_bottom_hint.position = Vector2(286, 690)
-	_bottom_hint.size = Vector2(466, 20)
+	_bottom_hint = UI.label("바깥 경계는 이미 울타리예요. 안쪽 경계를 클릭하세요", 15, UI.MUTED, false)
+	_bottom_hint.position = Vector2(236, 8)
+	_bottom_hint.size = Vector2(520, 24)
+	_bottom_hint.clip_text = true
 	bottom.add_child(_bottom_hint)
 
 
@@ -250,12 +253,17 @@ func _build_modals() -> void:
 	_pause_menu = PauseMenu.new()
 	_pause_menu.resume_requested.connect(_resume)
 	_pause_menu.restart_requested.connect(_restart_level)
+	_pause_menu.record_requested.connect(_open_record)
 	_pause_menu.settings_requested.connect(_open_settings)
 	_pause_menu.title_requested.connect(_go_title)
 	add_child(_pause_menu)
 
 	_settings = SettingsPanel.new()
 	add_child(_settings)
+
+	_record_panel = RecordPanel.new()
+	_record_panel.closed.connect(_on_record_closed)
+	add_child(_record_panel)
 
 	_build_seal_panel()
 	_build_final_panel()
@@ -314,6 +322,13 @@ func _build_seal_panel() -> void:
 	_seal_button.size = Vector2(320, 56)
 	_seal_button.pressed.connect(_seal_continue)
 	panel.add_child(_seal_button)
+	var self_path := _seal_button.get_path_to(_seal_button)
+	_seal_button.focus_neighbor_top = self_path
+	_seal_button.focus_neighbor_bottom = self_path
+	_seal_button.focus_neighbor_left = self_path
+	_seal_button.focus_neighbor_right = self_path
+	_seal_button.focus_next = self_path
+	_seal_button.focus_previous = self_path
 
 
 func _show_seal(result: Dictionary, success: bool, stars: int) -> void:
@@ -386,6 +401,11 @@ func _seal_row(heir: Dictionary, area: int, target: int, status: String, status_
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	row.add_child(portrait)
 
+	var badge := EmblemBadge.new()
+	badge.setup(str(heir["id"]), 28.0)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(badge)
+
 	var text := VBoxContainer.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -427,6 +447,7 @@ func _seal_continue() -> void:
 		_running = true
 		_map.set_interactive(true)
 		_map.set_highlight([])
+		PlayLog.set_clock_running(true)
 		_update_hud()
 	Audio.play_sfx("click")
 
@@ -468,9 +489,9 @@ func _build_final_panel() -> void:
 	_final_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(_final_title)
 
-	_final_stars = UI.label("", 28, UI.GOLD_DARK, true)
-	_final_stars.position = Vector2(24, 166)
-	_final_stars.size = Vector2(320, 48)
+	_final_stars = UI.label("", 30, UI.GOLD_DARK, true)
+	_final_stars.position = Vector2(24, 164)
+	_final_stars.size = Vector2(320, 52)
 	_final_stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(_final_stars)
 
@@ -479,35 +500,48 @@ func _build_final_panel() -> void:
 	paper_note.size = Vector2(300, 56)
 	panel.add_child(paper_note)
 
-	var record_title := UI.label("유언별 기록", 24, UI.CREAM, true)
-	record_title.position = Vector2(384, 64)
+	var record_title := UI.label("유언별 기록", 23, UI.CREAM, true)
+	record_title.position = Vector2(384, 56)
 	record_title.size = Vector2(330, 32)
 	panel.add_child(record_title)
 
 	_final_rows = VBoxContainer.new()
-	_final_rows.position = Vector2(384, 108)
-	_final_rows.size = Vector2(340, 180)
-	_final_rows.add_theme_constant_override("separation", 4)
+	_final_rows.position = Vector2(384, 96)
+	_final_rows.size = Vector2(340, 206)
+	_final_rows.add_theme_constant_override("separation", 2)
 	panel.add_child(_final_rows)
 
 	_final_best = UI.label("", 17, UI.GOLD_LIGHT, true)
-	_final_best.position = Vector2(384, 300)
+	_final_best.position = Vector2(384, 310)
 	_final_best.size = Vector2(340, 28)
 	panel.add_child(_final_best)
 
 	_final_again = UI.button("다시 측량", true)
-	_final_again.position = Vector2(384, 356)
+	_final_again.position = Vector2(384, 354)
 	_final_again.custom_minimum_size = Vector2(160, 54)
 	_final_again.size = Vector2(160, 54)
 	_final_again.pressed.connect(_restart_run)
 	panel.add_child(_final_again)
 
 	var home := UI.button("처음으로", false)
-	home.position = Vector2(564, 356)
+	home.position = Vector2(564, 354)
 	home.custom_minimum_size = Vector2(160, 54)
 	home.size = Vector2(160, 54)
 	home.pressed.connect(_go_title)
 	panel.add_child(home)
+	var self_again := _final_again.get_path_to(_final_again)
+	_final_again.focus_neighbor_top = self_again
+	_final_again.focus_neighbor_bottom = self_again
+	_final_again.focus_neighbor_left = self_again
+	_final_again.focus_neighbor_right = _final_again.get_path_to(home)
+	_final_again.focus_next = _final_again.get_path_to(home)
+	_final_again.focus_previous = _final_again.get_path_to(home)
+	home.focus_neighbor_top = self_again
+	home.focus_neighbor_bottom = self_again
+	home.focus_neighbor_left = home.get_path_to(_final_again)
+	home.focus_neighbor_right = home.get_path_to(home)
+	home.focus_next = home.get_path_to(_final_again)
+	home.focus_previous = home.get_path_to(_final_again)
 
 
 
@@ -519,28 +553,32 @@ func _show_final() -> void:
 	var total := 0
 	for stars in _level_stars:
 		total += stars
+	var max_stars := SurveyData.max_stars()
 	GameState.record_result(total)
-	if total >= 9:
+	PlayLog.finish_run(true)
+	if total >= max_stars:
 		_final_title.text = "측량 명인"
-	elif total >= 6:
+	elif total >= int(ceil(float(max_stars) * 2.0 / 3.0)):
 		_final_title.text = "훌륭한 측량관"
 	else:
 		_final_title.text = "마을의 측량관"
-	_final_stars.text = "%s%s" % ["★".repeat(total), "☆".repeat(max(0, 9 - total))]
+	_final_stars.text = "★ %d / %d" % [total, max_stars]
 	_clear_rows(_final_rows)
 	for i in _levels.size():
 		var row := HBoxContainer.new()
-		row.custom_minimum_size = Vector2(340, 48)
-		var label := UI.label(str(_levels[i]["title"]), 17, UI.CREAM, false)
+		row.custom_minimum_size = Vector2(340, 36)
+		var label := UI.label(str(_levels[i]["title"]), 16, UI.CREAM, false)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(label)
 		var stars := 0
 		if i < _level_stars.size():
 			stars = _level_stars[i]
-		var star_label := UI.label("%s%s" % ["★".repeat(stars), "☆".repeat(3 - stars)], 22, UI.GOLD_LIGHT, true)
+		var star_label := UI.label("%s%s" % ["★".repeat(stars), "☆".repeat(3 - stars)], 20, UI.GOLD_LIGHT, true)
+		star_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(star_label)
 		_final_rows.add_child(row)
-	_final_best.text = "최고 기록  ★ %d / 9" % GameState.best_stars
+	_final_best.text = "최고 기록  ★ %d / %d" % [GameState.best_stars, max_stars]
 	if _final_again != null:
 		_final_again.grab_focus()
 	Audio.play_sfx("bell")
@@ -583,6 +621,7 @@ func _start_level(index: int) -> void:
 	_map.set_alert([])
 	_map.set_highlight([])
 	_will.set_level(_level)
+	PlayLog.begin_will(index, str(_level["title"]), SurveyData.target_list(_level))
 	_top_title.text = str(_level["title"])
 	_level_count.text = "%d / %d" % [index + 1, _levels.size()]
 	_hint_button.text = "힌트 보기"
@@ -599,6 +638,8 @@ func _start_level(index: int) -> void:
 func _on_fence_changed(key: Vector3i, added: bool) -> void:
 	_undo.append({"key": key, "added": added})
 	_idle = 0.0
+	if added:
+		PlayLog.note_fence_added()
 	_map.clear_alert()
 	_update_hud()
 	Audio.play_sfx("add" if added else "remove")
@@ -607,6 +648,7 @@ func _on_fence_changed(key: Vector3i, added: bool) -> void:
 func _on_fences_cleared() -> void:
 	_undo.clear()
 	_idle = 0.0
+	PlayLog.note_clear()
 	_update_hud()
 	Audio.play_sfx("remove")
 	_feedback.show_message("울타리를 모두 지웠어요. 다시 그어 보세요.", "neutral")
@@ -619,11 +661,14 @@ func _on_undo() -> void:
 	_map.set_fence(last["key"], not bool(last["added"]), false)
 	_map.clear_alert()
 	_idle = 0.0
+	PlayLog.note_undo()
 	_update_hud()
 	Audio.play_sfx("remove")
 
 
 func _on_clear() -> void:
+	if _map.fences.is_empty():
+		return
 	_map.clear_fences()
 	_map.clear_alert()
 	_update_hud()
@@ -657,6 +702,7 @@ func _on_measure(tile: Vector2i) -> void:
 	var comp := SurveySolver.component_at(tile, _map.fences, _level)
 	_ink -= 1
 	_measures += 1
+	PlayLog.note_measure()
 	_idle = 0.0
 	_map.set_highlight(comp["tiles"])
 	var houses: Array = comp["houses"]
@@ -701,6 +747,8 @@ func _on_seal() -> void:
 			stars -= 1
 		stars = clampi(stars, 1, 3)
 		_level_stars.append(stars)
+		PlayLog.note_seal_success(stars, _map.fences.size())
+		PlayLog.set_clock_running(false)
 		_map.set_alert([])
 		_seal_ring.set_active(false)
 		_show_seal(result, true, stars)
@@ -708,6 +756,8 @@ func _on_seal() -> void:
 		Audio.play_sfx("success")
 	else:
 		_attempts += 1
+		PlayLog.note_seal_fail(_failure_code(result), str(result["message"]))
+		PlayLog.set_clock_running(false)
 		_idle = 0.0
 		_map.set_alert(result["problem_tiles"])
 		_show_seal(result, false, 0)
@@ -720,6 +770,7 @@ func _on_hint() -> void:
 	if not _running or _modal_open or _hints >= 3:
 		return
 	_hints += 1
+	PlayLog.note_hint()
 	var text := ""
 	if _hints == 1:
 		text = str(_level["tip"])
@@ -791,7 +842,18 @@ func _tool_style(active: bool, bg: Color) -> StyleBoxFlat:
 	return box
 
 
+func _failure_code(result: Dictionary) -> String:
+	if not (result["shared"] as Array).is_empty():
+		return "shared"
+	if int(result["unclaimed_components"]) > 0:
+		return "unclaimed"
+	if not (result["missing"] as Array).is_empty():
+		return "missing"
+	return "area"
+
+
 func _on_settings_changed() -> void:
+	PlayLog.update_active_settings(GameState.settings)
 	var new_max := INK_BASE + (1 if bool(GameState.get_setting("extra_ink", false)) else 0)
 	if new_max > _ink_max:
 		_ink += new_max - _ink_max
@@ -830,6 +892,8 @@ func _restart_run() -> void:
 
 
 func _go_title() -> void:
+	if PlayLog.is_active_run():
+		PlayLog.finish_run(false)
 	get_tree().paused = false
 	Audio.play_sfx("click")
 	get_tree().change_scene_to_file(TITLE_SCENE)
@@ -838,6 +902,21 @@ func _go_title() -> void:
 func _open_settings() -> void:
 	Audio.play_sfx("click")
 	_settings.open()
+
+
+func _open_record() -> void:
+	if _record_panel == null:
+		return
+	_pause_menu.blocked = true
+	Audio.play_sfx("click")
+	_record_panel.open()
+
+
+func _on_record_closed() -> void:
+	if _pause_menu != null:
+		_pause_menu.blocked = false
+		if _pause_menu.visible:
+			_pause_menu.grab_default_focus()
 
 
 func _update_bottom_hint() -> void:
@@ -869,6 +948,16 @@ func _input(event: InputEvent) -> void:
 		return
 	if get_tree().paused:
 		return
+	if event is InputEventMouseButton:
+		if (event as InputEventMouseButton).pressed:
+			PlayLog.note_input("pointer")
+	elif event is InputEventScreenTouch:
+		if (event as InputEventScreenTouch).pressed:
+			PlayLog.note_input("pointer")
+	elif event is InputEventKey:
+		var pressed_key := event as InputEventKey
+		if pressed_key.pressed and not pressed_key.echo:
+			PlayLog.note_input("keyboard")
 	if event is InputEventMouseMotion or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventScreenDrag:
 		if _keyboard_active:
 			_keyboard_active = false
@@ -946,6 +1035,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _modal_open:
 		return
 	if _settings != null and _settings.visible:
+		return
+	if _record_panel != null and _record_panel.visible:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()

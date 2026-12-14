@@ -1,7 +1,7 @@
 class_name SurveyData
 extends RefCounted
 
-## Three wills on one 12 x 10 estate (120 tiles). The fractions are chosen so
+## Five wills on one 12 x 10 estate (120 tiles). The fractions are chosen so
 ## every target is a whole number of tiles. The will card shows the fractions;
 ## the player computes the tile counts.
 
@@ -9,6 +9,7 @@ const COLS := 12
 const ROWS := 10
 const TILE := 64
 const TOTAL := COLS * ROWS
+const STARS_PER_WILL := 3
 
 const HOUSE_RED := Color("#C84B4B")
 const HOUSE_GREEN := Color("#5B8C5A")
@@ -64,7 +65,41 @@ static func levels() -> Array[Dictionary]:
 		],
 	})
 
+	result.append({
+		"title": "네 번째 유언",
+		"intro": "전체의 1/3을 먼저 떼어 줍니다. 이번에는 1/3을 계산해 보세요.",
+		"tip": "전체 120칸의 1/3은 40칸이에요. 붉은 가문 몫부터 40칸으로 나눠 보세요.",
+		"hint2": "남은 80칸의 1/2은 40칸. 초록 가문 몫이에요. 남은 40칸은 반으로 나눕니다.",
+		"bottom_out": "붉은 40 · 초록 40 · 파랑 20 · 노랑 20. 전체의 1/3은 40칸이에요.",
+		"river": {},
+		"heirs": [
+			_heir("red", "세라", "붉은 가문", HOUSE_RED, "res://assets/art/characters/red.png", "res://assets/art/houses/red.png", Vector2i(0, 1), "전체의 1/3", "of_total", 1, 3),
+			_heir("green", "엘린", "초록 가문", HOUSE_GREEN, "res://assets/art/characters/green.png", "res://assets/art/houses/green.png", Vector2i(5, 1), "남은 땅의 1/2", "of_remaining", 1, 2),
+			_heir("blue", "로한", "푸른 가문", HOUSE_BLUE, "res://assets/art/characters/blue.png", "res://assets/art/houses/blue.png", Vector2i(9, 1), "남은 땅의 1/2", "of_remaining", 1, 2),
+			_heir("yellow", "아르투르", "왕실", HOUSE_YELLOW, "res://assets/art/characters/yellow.png", "res://assets/art/houses/yellow.png", Vector2i(9, 6), "나머지", "remainder", 0, 1),
+		],
+	})
+
+	result.append({
+		"title": "다섯 번째 유언",
+		"intro": "전체의 1/6로 시작해, 남은 땅의 반과 3/5을 차례로 나눕니다.",
+		"tip": "전체 120칸의 1/6은 20칸이에요. 붉은 가문 몫은 20칸입니다.",
+		"hint2": "남은 100칸의 1/2은 50칸. 이제 남은 50칸의 3/5은 30칸이에요.",
+		"bottom_out": "붉은 20 · 초록 50 · 파랑 30 · 노랑 20. 1/6과 3/5을 차례로 계산해요.",
+		"river": {},
+		"heirs": [
+			_heir("red", "세라", "붉은 가문", HOUSE_RED, "res://assets/art/characters/red.png", "res://assets/art/houses/red.png", Vector2i(0, 1), "전체의 1/6", "of_total", 1, 6),
+			_heir("green", "엘린", "초록 가문", HOUSE_GREEN, "res://assets/art/characters/green.png", "res://assets/art/houses/green.png", Vector2i(3, 1), "남은 땅의 1/2", "of_remaining", 1, 2),
+			_heir("blue", "로한", "푸른 가문", HOUSE_BLUE, "res://assets/art/characters/blue.png", "res://assets/art/houses/blue.png", Vector2i(8, 1), "남은 땅의 3/5", "of_remaining", 3, 5),
+			_heir("yellow", "아르투르", "왕실", HOUSE_YELLOW, "res://assets/art/characters/yellow.png", "res://assets/art/houses/yellow.png", Vector2i(10, 6), "나머지", "remainder", 0, 1),
+		],
+	})
+
 	return result
+
+
+static func max_stars() -> int:
+	return levels().size() * STARS_PER_WILL
 
 
 static func _heir(

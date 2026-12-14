@@ -43,7 +43,36 @@ func test_will_and_ui_glyphs() -> void:
 		"마우스·터치: 경계 클릭/드래그 · 키보드: 방향키, Space/Enter 경계, M 측량, R 되돌리기, C 지우기, S 봉인, H 힌트, Esc 멈춤",
 		"아트 · SPIRIT CLAW  Claw & Blade v3.0", "측량 퍼즐",
 		"★", "☆", "·", "—",
+		"기록", "플레이 기록", "참가자 번호", "새 참가자 기록 시작",
+		"요약 복사", "기록 모두 지우기", "정말 지울까요? 한 번 더",
+		"이 기기에만 저장 · 서버로 보내지 않아요 · 실명 대신 참가자 번호를 적어 주세요",
+		"기록은 이 기기에만 저장돼요. 서버로 보내지 않아요.",
+		"요약을 클립보드에 복사했어요. 안 되면 위 내용을 직접 선택해 복사하세요.",
+		"자동 복사가 안 돼요. 위 내용을 직접 선택해 복사하세요.",
+		"방패", "나뭇잎", "물결", "왕관",
+		"네 번째 유언", "다섯 번째 유언", "★ 15 / 15", "최고 기록  ★ 15 / 15",
+		"v0.2  측량 퍼즐",
 	])
+	# Also check every character used anywhere in scripts/ (including summary
+	# strings built by PlayLogStore) so the release font subset never misses UI text.
+	var queue: Array[String] = ["res://scripts"]
+	while not queue.is_empty():
+		var dir_path: String = queue.pop_back()
+		var dir := DirAccess.open(dir_path)
+		if dir == null:
+			continue
+		dir.list_dir_begin()
+		var entry := dir.get_next()
+		while entry != "":
+			if dir.current_is_dir():
+				if not entry.begins_with("."):
+					queue.append(dir_path + "/" + entry)
+			elif entry.ends_with(".gd"):
+				var source := FileAccess.get_file_as_string(dir_path + "/" + entry)
+				if not source.is_empty():
+					texts.append(source)
+			entry = dir.get_next()
+		dir.list_dir_end()
 	var fonts: Array[Font] = [UI.regular(), UI.bold()]
 	for font in fonts:
 		assert_true(font != null, "font failed to load")

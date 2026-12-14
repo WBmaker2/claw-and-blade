@@ -7,6 +7,7 @@ const SURVEY_SCENE := "res://scenes/survey.tscn"
 var _start_button: TextureButton
 var _start_ring: PulseRing
 var _settings: SettingsPanel
+var _record_panel: RecordPanel
 var _fade: ColorRect
 var _starting := false
 var _best_label: Label
@@ -35,6 +36,9 @@ func _build() -> void:
 
 	_settings = SettingsPanel.new()
 	add_child(_settings)
+
+	_record_panel = RecordPanel.new()
+	add_child(_record_panel)
 
 	_fade = ColorRect.new()
 	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -327,14 +331,22 @@ func _refresh_best() -> void:
 		_best_label.text = "첫 측량을 시작하세요"
 		_best_label.add_theme_color_override("font_color", Color(0.96, 0.9, 0.8))
 	else:
-		_best_label.text = "최고 기록  ★ %d / 9" % GameState.best_stars
+		_best_label.text = "최고 기록  ★ %d / %d" % [GameState.best_stars, SurveyData.max_stars()]
 		_best_label.add_theme_color_override("font_color", UI.GOLD_LIGHT)
 
 
 func _add_footer() -> void:
+	var record_button := UI.button("기록", false)
+	record_button.position = Vector2(446, 632)
+	record_button.size = Vector2(152, 50)
+	record_button.add_theme_font_size_override("font_size", UI.s(22))
+	record_button.pressed.connect(_open_record)
+	add_child(record_button)
+
 	var settings_button := UI.button("설정", false)
-	settings_button.position = Vector2(540, 632)
-	settings_button.size = Vector2(200, 50)
+	settings_button.position = Vector2(608, 632)
+	settings_button.size = Vector2(152, 50)
+	settings_button.add_theme_font_size_override("font_size", UI.s(22))
 	settings_button.pressed.connect(_open_settings)
 	add_child(settings_button)
 
@@ -343,7 +355,7 @@ func _add_footer() -> void:
 	credit.size = Vector2(520, 20)
 	add_child(credit)
 
-	var version := UI.label("v0.1  측량 퍼즐", 13, UI.MUTED, false)
+	var version := UI.label("v0.2  측량 퍼즐", 13, UI.MUTED, false)
 	version.position = Vector2(862, 692)
 	version.size = Vector2(400, 20)
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -355,10 +367,16 @@ func _open_settings() -> void:
 	_settings.open()
 
 
+func _open_record() -> void:
+	Audio.play_sfx("click")
+	_record_panel.open()
+
+
 func _start_game() -> void:
 	if _starting:
 		return
 	_starting = true
+	PlayLog.start_session()
 	Audio.play_sfx("click")
 	Audio.play_music()
 	_fade.visible = true
@@ -372,6 +390,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch:
 		Audio.play_music()
 	if _settings != null and _settings.visible:
+		return
+	if _record_panel != null and _record_panel.visible:
 		return
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()

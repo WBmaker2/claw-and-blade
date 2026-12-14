@@ -25,6 +25,8 @@ func _ready() -> void:
 		if frames <= 0:
 			frames = wav.data.size() / 2
 		wav.loop_end = frames
+	elif music_stream is AudioStreamOggVorbis:
+		(music_stream as AudioStreamOggVorbis).loop = true
 	_music.stream = music_stream
 	for i in 6:
 		var player := AudioStreamPlayer.new()
