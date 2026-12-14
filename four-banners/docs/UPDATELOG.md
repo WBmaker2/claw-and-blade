@@ -17,7 +17,7 @@
   - **웹 빌드**: `tools/build_web.py`로 릴리스 사본을 만들어 `addons/godot_ai`와 `_mcp_game_helper`를 제거하고, 폰트를 317자 서브셋(171KB), 음악을 OGG(180KB)로 바꿔 nothreads WebGL2로 내보냈습니다. pck 1.11MB, wasm 31.26MB(gzip 9.12MB), 전체 gzip 약 10.22MB입니다.
   - **브라우저 검증**: ego-browser 2.3.1로 1280×720에서 실제 포인터 클릭으로 3개 유언 울타리(21·21·20개)를 긋고 봉인·★ 9/9·최종 화면까지 완주했습니다. 웹 키보드 커서(`ArrowRight`, `Space`/`Enter` 라벨)와 1024×768 4:3 레터박스(콘텐츠 1024×576, 위아래 96px 여백)도 확인했습니다.
   - 검증 스크린샷 `docs/screenshots/`, 기록 `docs/PLAYTEST_RESULTS.md`.
-  - **공개 배포**: <https://wbmaker2.github.io/claw-and-blade/> (GitHub `WBmaker2/claw-and-blade`, `gh-pages` 브랜치).
+  - **공개 배포**: <https://wbmaker2.github.io/claw-and-blade/> (GitHub `WBmaker2/claw-and-blade`, `gh-pages` 브랜치). 배포 URL에서 타이틀 → `측량 시작` → 설문(1/3) 진입을 확인했습니다.
   - 아직 실제 참여자 3~5인 플레이 테스트와 4:3 + 글자 크게 1.15배 조합 실측은 하지 않았습니다.
 
 ## 2026-12-14
