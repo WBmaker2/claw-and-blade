@@ -1,0 +1,356 @@
+{
+  "pack": "Claw & Blade - Medieval Asset Pack v3.0 (SPIRIT CLAW)",
+  "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade",
+  "files": [
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_017.png",
+      "output": "royal-banquet/assets/art/characters/chef.png",
+      "bytes": 18634
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_031.png",
+      "output": "royal-banquet/assets/art/characters/king.png",
+      "bytes": 18661
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_002.png",
+      "output": "royal-banquet/assets/art/characters/knight.png",
+      "bytes": 15389
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_019.png",
+      "output": "royal-banquet/assets/art/characters/noble.png",
+      "bytes": 19389
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_036.png",
+      "output": "royal-banquet/assets/art/characters/elf.png",
+      "bytes": 20069
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_026.png",
+      "output": "royal-banquet/assets/art/characters/pirate.png",
+      "bytes": 19637
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_034.png",
+      "output": "royal-banquet/assets/art/characters/monk.png",
+      "bytes": 15803
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_012_bread.png",
+      "output": "royal-banquet/assets/art/food/bread.png",
+      "bytes": 5584
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_009_meat_raw.png.png",
+      "output": "royal-banquet/assets/art/food/meat.png",
+      "bytes": 4793
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_020_grapes.png",
+      "output": "royal-banquet/assets/art/food/grapes.png",
+      "bytes": 6547
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_010_mushroom.png.png",
+      "output": "royal-banquet/assets/art/food/mushroom.png",
+      "bytes": 4984
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_015_cheese.png",
+      "output": "royal-banquet/assets/art/food/cheese.png",
+      "bytes": 6541
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_017_apple.png",
+      "output": "royal-banquet/assets/art/food/apple.png",
+      "bytes": 5706
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_044_fish.png",
+      "output": "royal-banquet/assets/art/food/fish.png",
+      "bytes": 6222
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Food/food_016_honey.png",
+      "output": "royal-banquet/assets/art/food/honey.png",
+      "bytes": 6545
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_022_cauldron.png",
+      "output": "royal-banquet/assets/art/tools/cauldron.png",
+      "bytes": 8200
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_040_fire.png",
+      "output": "royal-banquet/assets/art/tools/fire.png",
+      "bytes": 6164
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_033_bowl.png",
+      "output": "royal-banquet/assets/art/tools/bowl.png",
+      "bytes": 4815
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_032_ladle.png",
+      "output": "royal-banquet/assets/art/tools/ladle.png",
+      "bytes": 5028
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_029_knife.png",
+      "output": "royal-banquet/assets/art/tools/knife.png",
+      "bytes": 4787
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_024_wine_glass.png",
+      "output": "royal-banquet/assets/art/tools/wine.png",
+      "bytes": 5570
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_023_horn.png",
+      "output": "royal-banquet/assets/art/tools/horn.png",
+      "bytes": 5177
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_025_stove.png",
+      "output": "royal-banquet/assets/art/tools/stove.png",
+      "bytes": 8395
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_026_frying_pan.png",
+      "output": "royal-banquet/assets/art/tools/pan.png",
+      "bytes": 5376
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_027_soup_pot.png",
+      "output": "royal-banquet/assets/art/tools/pot.png",
+      "bytes": 5638
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/bannner/paper_banner_192x64.png",
+      "output": "royal-banquet/assets/art/gui/banner_paper_wide.png",
+      "bytes": 14286
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/bannner/paper_banner_192x192.png",
+      "output": "royal-banquet/assets/art/gui/banner_paper_square.png",
+      "bytes": 38655
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/bannner/wood_banner_192x64.png",
+      "output": "royal-banquet/assets/art/gui/banner_wood_wide.png",
+      "bytes": 13122
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/bannner/wood_banner_192x192.png",
+      "output": "royal-banquet/assets/art/gui/banner_wood_square.png",
+      "bytes": 33875
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/192X64_button/green_button_normal_192x64.png",
+      "output": "royal-banquet/assets/art/gui/button_green_wide.png",
+      "bytes": 14231
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/192X64_button/green_button_pressed_192x64.png",
+      "output": "royal-banquet/assets/art/gui/button_green_wide_pressed.png",
+      "bytes": 12180
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/192X64_button/ red_button_normal_192x64.png",
+      "output": "royal-banquet/assets/art/gui/button_red_wide.png",
+      "bytes": 14183
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/192X64_button/red_button_pressed_192x64.png",
+      "output": "royal-banquet/assets/art/gui/button_red_wide_pressed.png",
+      "bytes": 12788
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/64x64_button/blue_button_normal_64x64.png",
+      "output": "royal-banquet/assets/art/gui/button_blue_small.png",
+      "bytes": 6307
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/64x64_button/blue_button_pressed_64x64.png",
+      "output": "royal-banquet/assets/art/gui/button_blue_small_pressed.png",
+      "bytes": 6082
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/64x64_button/red_button_normal_64x64.png",
+      "output": "royal-banquet/assets/art/gui/button_red_small.png",
+      "bytes": 6346
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/64x64_button/red_button_pressed_64x64.png",
+      "output": "royal-banquet/assets/art/gui/button_red_small_pressed.png",
+      "bytes": 5993
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/plus_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_plus.png",
+      "bytes": 4139
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/plus_pressed.png",
+      "output": "royal-banquet/assets/art/gui/icon_plus_pressed.png",
+      "bytes": 3786
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/plus_disable.png",
+      "output": "royal-banquet/assets/art/gui/icon_plus_disabled.png",
+      "bytes": 4607
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/minus_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_minus.png",
+      "bytes": 2917
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/minus_pressed.png",
+      "output": "royal-banquet/assets/art/gui/icon_minus_pressed.png",
+      "bytes": 2566
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/minus_disable.png",
+      "output": "royal-banquet/assets/art/gui/icon_minus_disabled.png",
+      "bytes": 3004
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/close_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_close.png",
+      "bytes": 4438
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/settings_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_settings.png",
+      "bytes": 6192
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/sound_on_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_sound_on.png",
+      "bytes": 4734
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/sound_off_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_sound_off.png",
+      "bytes": 4631
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/lock_on_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_lock_on.png",
+      "bytes": 4087
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/lock_off_regular.png",
+      "output": "royal-banquet/assets/art/gui/icon_lock_off.png",
+      "bytes": 4778
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/Castle/castle_red.png",
+      "output": "royal-banquet/assets/art/world/castle_red.png",
+      "bytes": 125810
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/House/house_1_red.png",
+      "output": "royal-banquet/assets/art/world/house_red.png",
+      "bytes": 26386
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/Tower/tower_red.png",
+      "output": "royal-banquet/assets/art/world/tower_red.png",
+      "bytes": 44664
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/Bridge/bridge_3x1.png",
+      "output": "royal-banquet/assets/art/world/bridge.png",
+      "bytes": 16589
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Tilemaps/Grounds/ground_all.png",
+      "output": "royal-banquet/assets/art/world/ground_all.png",
+      "bytes": 109590
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Tilemaps/Grounds/ground_grass_dirt_light.png",
+      "output": "royal-banquet/assets/art/world/grass.png",
+      "bytes": 25269
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Tilemaps/Trees/trees_all.png",
+      "output": "royal-banquet/assets/art/world/trees_all.png",
+      "bytes": 84091
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_0_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_0.png",
+      "bytes": 4800
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_1_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_1.png",
+      "bytes": 4012
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_2_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_2.png",
+      "bytes": 4909
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_3_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_3.png",
+      "bytes": 4670
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_4_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_4.png",
+      "bytes": 4356
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_5_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_5.png",
+      "bytes": 4950
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_6_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_6.png",
+      "bytes": 4787
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_7_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_7.png",
+      "bytes": 3840
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_8_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_8.png",
+      "bytes": 4954
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/number_9_regular.png",
+      "output": "royal-banquet/assets/art/gui/digit_9.png",
+      "bytes": 4729
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/coin-rush/tools/font-source/NotoSansKR.ttf",
+      "output": "royal-banquet/assets/fonts/NotoSansKR-Regular.ttf",
+      "bytes": 10414588
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/coin-rush/fonts/OFL.txt",
+      "output": "royal-banquet/assets/fonts/NotoSansKR-OFL.txt",
+      "bytes": 4388
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Documentation/License.txt",
+      "output": "royal-banquet/assets/claw_and_blade/LICENSE.txt",
+      "bytes": 2203
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Documentation/README.txt",
+      "output": "royal-banquet/assets/claw_and_blade/README.txt",
+      "bytes": 3750
+    }
+  ]
+}

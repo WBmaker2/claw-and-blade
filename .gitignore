@@ -1,0 +1,7 @@
+# Godot
+.godot/
+build/
+*.translation
+export.cfg
+.mcp_*
+.DS_Store

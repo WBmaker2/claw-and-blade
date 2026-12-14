@@ -1,0 +1,211 @@
+{
+  "pack": "Claw & Blade - Medieval Asset Pack v3.0 (SPIRIT CLAW)",
+  "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade",
+  "files": [
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/House/house_1_red.png",
+      "output": "four-banners/assets/art/houses/red.png",
+      "bytes": 26386
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/House/house_1_green.png",
+      "output": "four-banners/assets/art/houses/green.png",
+      "bytes": 26393
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/House/house_1_blue.png",
+      "output": "four-banners/assets/art/houses/blue.png",
+      "bytes": 26859
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/House/house_1_yellow.png",
+      "output": "four-banners/assets/art/houses/yellow.png",
+      "bytes": 26930
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/Castle/castle_red.png",
+      "output": "four-banners/assets/art/world/castle_red.png",
+      "bytes": 125810
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Buildings/Bridge/bridge_3x1.png",
+      "output": "four-banners/assets/art/world/bridge.png",
+      "bytes": 16589
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Tilemaps/Trees/trees_all.png",
+      "output": "four-banners/assets/art/world/trees_all.png",
+      "bytes": 84091
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Tilemaps/Grounds/ground_all.png",
+      "output": "four-banners/assets/art/world/ground_all.png",
+      "bytes": 109590
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_002.png",
+      "output": "four-banners/assets/art/characters/red.png",
+      "bytes": 15389
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_022.png",
+      "output": "four-banners/assets/art/characters/green.png",
+      "bytes": 21281
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_019.png",
+      "output": "four-banners/assets/art/characters/blue.png",
+      "bytes": 19389
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_031.png",
+      "output": "four-banners/assets/art/characters/yellow.png",
+      "bytes": 18661
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Characters/Character - 128 x 128/character_034.png",
+      "output": "four-banners/assets/art/characters/surveyor.png",
+      "bytes": 15803
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/bannner/paper_banner_192x64.png",
+      "output": "four-banners/assets/art/gui/banner_paper_wide.png",
+      "bytes": 14286
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/bannner/paper_banner_192x192.png",
+      "output": "four-banners/assets/art/gui/banner_paper_square.png",
+      "bytes": 38655
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/bannner/wood_banner_192x64.png",
+      "output": "four-banners/assets/art/gui/banner_wood_wide.png",
+      "bytes": 13122
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/192X64_button/green_button_normal_192x64.png",
+      "output": "four-banners/assets/art/gui/button_green_wide.png",
+      "bytes": 14231
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/button/192X64_button/green_button_pressed_192x64.png",
+      "output": "four-banners/assets/art/gui/button_green_wide_pressed.png",
+      "bytes": 12180
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/close_regular.png",
+      "output": "four-banners/assets/art/gui/icon_close.png",
+      "bytes": 4438
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/settings_regular.png",
+      "output": "four-banners/assets/art/gui/icon_settings.png",
+      "bytes": 6192
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/sound_on_regular.png",
+      "output": "four-banners/assets/art/gui/icon_sound_on.png",
+      "bytes": 4734
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/sound_off_regular.png",
+      "output": "four-banners/assets/art/gui/icon_sound_off.png",
+      "bytes": 4631
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/lock_on_regular.png",
+      "output": "four-banners/assets/art/gui/icon_lock_on.png",
+      "bytes": 4087
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/flag_cursor_variant1.png",
+      "output": "four-banners/assets/art/gui/flag_1.png",
+      "bytes": 4003
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/GUI/icon/flag_cursor_variant2.png",
+      "output": "four-banners/assets/art/gui/flag_2.png",
+      "bytes": 4312
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_018_feather.png",
+      "output": "four-banners/assets/art/icons/feather.png",
+      "bytes": 4118
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_010_scroll_red.png",
+      "output": "four-banners/assets/art/icons/scroll.png",
+      "bytes": 4457
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Tools/tools_009_letter.png",
+      "output": "four-banners/assets/art/icons/letter.png",
+      "bytes": 5410
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Icons/Potions/potion_003_small_blue.png",
+      "output": "four-banners/assets/art/icons/ink.png",
+      "bytes": 6363
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/assets/fonts/NotoSansKR-Regular.ttf",
+      "output": "four-banners/assets/fonts/NotoSansKR-Regular.ttf",
+      "bytes": 10414588
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/assets/fonts/NotoSansKR-OFL.txt",
+      "output": "four-banners/assets/fonts/NotoSansKR-OFL.txt",
+      "bytes": 4388
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/add.wav",
+      "output": "four-banners/assets/audio/add.wav",
+      "bytes": 12392
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/bell.wav",
+      "output": "four-banners/assets/audio/bell.wav",
+      "bytes": 141164
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/click.wav",
+      "output": "four-banners/assets/audio/click.wav",
+      "bytes": 6218
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/fail.wav",
+      "output": "four-banners/assets/audio/fail.wav",
+      "bytes": 109412
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/music_loop.wav",
+      "output": "four-banners/assets/audio/music_loop.wav",
+      "bytes": 2116844
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/page.wav",
+      "output": "four-banners/assets/audio/page.wav",
+      "bytes": 26504
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/remove.wav",
+      "output": "four-banners/assets/audio/remove.wav",
+      "bytes": 12392
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/royal-banquet/audio/success.wav",
+      "output": "four-banners/assets/audio/success.wav",
+      "bytes": 125288
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Documentation/License.txt",
+      "output": "four-banners/assets/claw_and_blade/LICENSE.txt",
+      "bytes": 2203
+    },
+    {
+      "source": "/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade/Documentation/README.txt",
+      "output": "four-banners/assets/claw_and_blade/README.txt",
+      "bytes": 3750
+    }
+  ]
+}
