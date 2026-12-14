@@ -42,7 +42,7 @@
     - 실제 키 입력으로 5개 유언(울타리 21·21·20·24·30개) → ★ 15/15 → `다시 측량` 새 실행, 일시정지 `기록`·타이틀 복귀, 실패/힌트/측량/되돌리기/지우기 기록을 확인했습니다.
     - 웹 1280×720에서 실제 포인터로 5개 유언 ★ 15/15, 기록 패널 요약·복사·두 번 확인 지우기·새 참가자 P2를 확인했습니다.
     - 기록과 한계는 `docs/PLAYTEST_RESULTS.md`, 화면 증거는 `docs/screenshots/v02-*`에 있습니다.
-  - **공개 배포**: <https://wbmaker2.github.io/claw-and-blade/> 갱신, 왕의 만찬 웹 빌드는 <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>에 함께 올렸습니다.
+  - **공개 배포**: <https://wbmaker2.github.io/claw-and-blade/> 갱신, 왕의 만찬 웹 빌드는 <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>에 함께 올렸습니다. 공개 주소에서 키보드만으로 5개 유언 → ★ 15/15, 타이틀 `최고 기록 ★ 15 / 15`를 확인했습니다.
   - 아직 실제 참여자 3~5인 플레이 테스트는 하지 않았습니다.
 
 ## 2026-12-14
