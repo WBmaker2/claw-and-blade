@@ -5,6 +5,8 @@
 > 상태: **구현 완료 · 자가 QA/웹 검증 완료 (2026-12-15) · 실제 참가자 테스트 전**
 > 검증 결과: [`PLAYTEST_RESULTS.md`](PLAYTEST_RESULTS.md)
 
+> **후속 변경(2026-12-15):** P2의 왕의 만찬은 별도 저장소 <https://github.com/WBmaker2/royal-banquet> · <https://wbmaker2.github.io/royal-banquet/>로 분리했습니다. 이 저장소(`claw-and-blade`)의 빌드·배포 도구는 이제 네 개의 깃발만 다루며, 왕의 만찬의 빌드·배포·검증 기록은 왕의 만찬 저장소에서 관리합니다. 아래 P2 내용은 분리 전 계획·이행 기록입니다.
+
 ---
 
 ## 0. 이번 스프린트의 목표
@@ -102,7 +104,7 @@ P0-3(실제 참가자 3~5명 테스트)은 사람이 필요하므로 이번 구�
   - 폰트 서브셋, 음악 OGG, nothreads WebGL2.
 - `tools/deploy_pages.sh`: A 빌드를 사이트 루트, B 빌드를 `/royal-banquet/` 하위에 배치해 `gh-pages`로 배포.
   - A: https://wbmaker2.github.io/claw-and-blade/
-  - B: https://wbmaker2.github.io/claw-and-blade/royal-banquet/
+  - B: https://wbmaker2.github.io/royal-banquet/ (분리 후)
 - 브라우저 스모크: B 타이틀 → 시작 → 설문 로드, R1에서 음식 2/1/2 + Enter 봉사.
 - 수용 기준: 두 URL 모두 HTTP 200, 타이틀·게임 화면 로드, 기존 A URL 유지.
 
@@ -142,7 +144,7 @@ P0-3(실제 참가자 3~5명 테스트)은 사람이 필요하므로 이번 구�
 - 유언 4·5·15별: `scripts/core/survey_data.gd`(+`max_stars()`), `tests/test_will.gd`, `tests/test_solver.gd`, `scripts/survey.gd`(최종 화면 5행·`★ 15 / 15`), `scripts/title.gd`(`★ N / 15`).
 - 플레이 기록: `scripts/core/play_log_store.gd`(순수 모델·요약), `scripts/autoload/play_log.gd`(`user://play_log.json`), `scripts/ui/record_panel.gd`, `scripts/title.gd`(`기록` 버튼), `scripts/ui/pause_menu.gd`(`기록` 버튼), `scripts/survey.gd`(계측), `tests/test_play_log.gd`.
 - 접근성: `scripts/ui/emblem_art.gd`(방패·나뭇잎·물결·왕관 벡터), `scripts/ui/emblem_badge.gd`, `scripts/map/survey_map.gd`(집 배지·호버 색·커서 라벨 14), `scripts/ui/will_card.gd`(한 줄 행·배지), `scripts/survey.gd`(봉인 행 배지·하단 상태 바 위치 수정·모달 포커스 고정), `scripts/ui/pause_menu.gd`(포커스 순환 고정).
-- 웹: `tools/build_web.py`(두 프로젝트 지원, `--only`), `four-banners/export_presets.cfg`, `royal-banquet/export_presets.cfg`, `royal-banquet/scripts/autoload/audio.gd`(OGG 루프), `tools/deploy_pages.sh`(A 루트 + B `/royal-banquet/`).
+- 웹(분리 전): `tools/build_web.py`(두 프로젝트 지원), `four-banners/export_presets.cfg`, `royal-banquet/export_presets.cfg`, `royal-banquet/scripts/autoload/audio.gd`(OGG 루프), `tools/deploy_pages.sh`. **분리 후**에는 네 개의 깃발만 빌드·배포하고 왕의 만찬 도구는 왕의 만찬 저장소로 이동했습니다.
 - 문서·증거: `docs/PLAYTEST.md`(기록 패널·유언 4·5), `docs/PLAYTEST_RESULTS.md`, `docs/screenshots/v02-*`, `b02-*`.
 
 ### 8-2. 검증 요약
@@ -157,7 +159,7 @@ P0-3(실제 참가자 3~5명 테스트)은 사람이 필요하므로 이번 구�
 - 하단 상태 바(`울타리 N개·잉크 N/N·힌트`)가 패널 로컬 좌표 오류로 화면 밖에 있던 문제를 발견해 수정하고 웹에서 표시 확인.
 - 왕의 만찬 웹 빌드 스모크: 타이틀 → 1상 2/1/2 봉사 ★★★ → 2상(8명) 전환.
 - 빌드 크기: A `index.pck` 1,157 KB, gzip 합계 10.21 MB, 폰트 372자 184.4 KB / B `index.pck` 1,285.5 KB, gzip 합계 10.32 MB, 폰트 301자 167.0 KB.
-- 공개 주소: A <https://wbmaker2.github.io/claw-and-blade/> · B <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>
+- 공개 주소: A <https://wbmaker2.github.io/claw-and-blade/> · B(현재 별도 저장소) <https://wbmaker2.github.io/royal-banquet/>
 
 ### 8-3. 남은 것
 

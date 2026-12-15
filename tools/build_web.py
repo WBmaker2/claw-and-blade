@@ -1,89 +1,37 @@
 #!/usr/bin/env python3
-"""Build release web versions of the Claw & Blade Lab Godot projects.
+"""Build the release web version of Four Banners (this repository's game).
 
-For each project (Four Banners, Royal Banquet):
-  1. Copies the project into build/release-src WITHOUT the godot-ai addon,
+What it does:
+  1. Copies four-banners/ into build/release-src WITHOUT the godot-ai addon,
      tests, docs and import caches.
   2. Removes the MCP game-helper autoload and editor plugin from that copy.
   3. Subsets Noto Sans KR to the glyphs the game scripts/tests/scenes use.
   4. Converts the 24 s music loop to OGG Vorbis (libsndfile via uvx, because
      the local ffmpeg has no libvorbis).
-  5. Runs Godot's headless Web export (nothreads) into <project>/build/web/.
-
-The development projects (with the MCP addon) are not modified.
+  5. Runs Godot's headless Web export (nothreads) into four-banners/build/web/.
 
 Run from anywhere:
-    python3 tools/build_web.py                    # both projects
-    python3 tools/build_web.py --only four-banners
-    python3 tools/build_web.py --only royal-banquet
+    python3 tools/build_web.py
 """
 
 from __future__ import annotations
 
-import argparse
 import gzip
 import shutil
 import subprocess
 import sys
-from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT / "four-banners"
+BUILD = PROJECT / "build"
+RELEASE = BUILD / "release-src"
+WEB_OUT = BUILD / "web"
+GLYPHS = BUILD / "glyphs.txt"
 GODOT = Path("/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot")
 UVX = Path("/Users/kimhongnyeon/.local/bin/uvx")
-
-
-@dataclass(frozen=True)
-class ProjectSpec:
-    name: str
-    folder: str
-    music_rel: str
-    font_rel: str
-    ofl_rel: str
-    license_rel: str
-    attribution_rel: str
-
-    @property
-    def project(self) -> Path:
-        return ROOT / self.folder
-
-    @property
-    def build(self) -> Path:
-        return self.project / "build"
-
-    @property
-    def release(self) -> Path:
-        return self.build / "release-src"
-
-    @property
-    def web_out(self) -> Path:
-        return self.build / "web"
-
-    @property
-    def glyphs(self) -> Path:
-        return self.build / "glyphs.txt"
-
-
-SPECS = {
-    "four-banners": ProjectSpec(
-        name="four-banners",
-        folder="four-banners",
-        music_rel="assets/audio/music_loop.wav",
-        font_rel="assets/fonts/NotoSansKR-Regular.ttf",
-        ofl_rel="assets/fonts/NotoSansKR-OFL.txt",
-        license_rel="assets/claw_and_blade/LICENSE.txt",
-        attribution_rel="assets/ATTRIBUTION.md",
-    ),
-    "royal-banquet": ProjectSpec(
-        name="royal-banquet",
-        folder="royal-banquet",
-        music_rel="audio/music_loop.wav",
-        font_rel="assets/fonts/NotoSansKR-Regular.ttf",
-        ofl_rel="assets/fonts/NotoSansKR-OFL.txt",
-        license_rel="assets/claw_and_blade/LICENSE.txt",
-        attribution_rel="assets/ATTRIBUTION.md",
-    ),
-}
+FONT_FULL = PROJECT / "assets" / "fonts" / "NotoSansKR-Regular.ttf"
+MUSIC_WAV = PROJECT / "assets" / "audio" / "music_loop.wav"
 
 
 def run(cmd: list[str], timeout: int = 300) -> None:
@@ -97,58 +45,46 @@ def run(cmd: list[str], timeout: int = 300) -> None:
         raise SystemExit(f"command failed ({result.returncode}): {cmd[0]}")
 
 
-def collect_glyphs(spec: ProjectSpec) -> str:
-    project = spec.project
+def collect_glyphs() -> str:
     chars: set[str] = set(chr(c) for c in range(0x20, 0x7F))
     chars.update("★☆·—…“”‘’（）[]{}<>→←↑↓■")
     exts = {".gd", ".tscn", ".tres", ".godot", ".cfg"}
-    for base in (project / "scripts", project / "tests", project / "scenes"):
+    for base in (PROJECT / "scripts", PROJECT / "tests", PROJECT / "scenes"):
         if not base.exists():
             continue
         for path in base.rglob("*"):
             if path.is_file() and path.suffix in exts:
                 chars.update(path.read_text(encoding="utf-8", errors="ignore"))
-    project_file = project / "project.godot"
-    chars.update(project_file.read_text(encoding="utf-8", errors="ignore"))
+    chars.update((PROJECT / "project.godot").read_text(encoding="utf-8", errors="ignore"))
     chars = {c for c in chars if ord(c) >= 0x20 and c not in "\r\n"}
     return "".join(sorted(chars))
 
 
-def build_project(spec: ProjectSpec) -> None:
-    project = spec.project
-    build = spec.build
-    release = spec.release
-    web_out = spec.web_out
-    font_full = project / spec.font_rel
-    music_wav = project / spec.music_rel
-
+def main() -> None:
     if not GODOT.exists():
         raise SystemExit(f"Godot not found: {GODOT}")
     if not UVX.exists():
         raise SystemExit(f"uvx not found: {UVX}")
-    if not font_full.exists() or not music_wav.exists():
-        raise SystemExit(f"{spec.name}: source font or music missing; run tools/prepare_*.py first")
+    if not FONT_FULL.exists() or not MUSIC_WAV.exists():
+        raise SystemExit("source font or music missing; run tools/prepare_four_banners.py first")
 
-    build.mkdir(parents=True, exist_ok=True)
-    if release.exists():
-        shutil.rmtree(release)
-    if web_out.exists():
-        shutil.rmtree(web_out)
+    BUILD.mkdir(parents=True, exist_ok=True)
+    if RELEASE.exists():
+        shutil.rmtree(RELEASE)
+    if WEB_OUT.exists():
+        shutil.rmtree(WEB_OUT)
 
     ignore = shutil.ignore_patterns(
         ".godot", "addons", "tests", "docs", "build", "*.import", "*.uid",
         "README.md", "export_presets.cfg", ".DS_Store",
     )
-    shutil.copytree(project, release, ignore=ignore)
-    shutil.copy2(project / "export_presets.cfg", release / "export_presets.cfg")
+    shutil.copytree(PROJECT, RELEASE, ignore=ignore)
+    shutil.copy2(PROJECT / "export_presets.cfg", RELEASE / "export_presets.cfg")
 
     # Release-only project settings: no MCP helper / editor plugin.
-    pg = release / "project.godot"
+    pg = RELEASE / "project.godot"
     text = pg.read_text(encoding="utf-8")
-    text = "\n".join(
-        line for line in text.splitlines()
-        if "_mcp_game_helper" not in line
-    ) + "\n"
+    text = "\n".join(line for line in text.splitlines() if "_mcp_game_helper" not in line) + "\n"
     text = text.replace(
         'enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")',
         "enabled=PackedStringArray()",
@@ -156,84 +92,72 @@ def build_project(spec: ProjectSpec) -> None:
     pg.write_text(text, encoding="utf-8")
 
     # 1) Font subset
-    glyph_text = collect_glyphs(spec)
-    spec.glyphs.write_text(glyph_text, encoding="utf-8")
-    print(f"[{spec.name}] glyph source characters: {len(glyph_text)}")
+    GLYPHS.write_text(collect_glyphs(), encoding="utf-8")
+    print(f"glyph source characters: {len(GLYPHS.read_text(encoding='utf-8'))}")
     run([
         str(UVX), "--from", "fonttools==4.55.0", "pyftsubset",
-        str(font_full),
-        f"--text-file={spec.glyphs}",
-        f"--output-file={release / spec.font_rel}",
+        str(FONT_FULL),
+        f"--text-file={GLYPHS}",
+        f"--output-file={RELEASE / 'assets' / 'fonts' / 'NotoSansKR-Regular.ttf'}",
         "--layout-features=*",
         "--no-hinting",
     ])
 
-    # 2) Music OGG (SFX wav files are tiny and stay wav).
-    music_rel_in_release = Path(spec.music_rel).with_suffix(".ogg")
-    ogg = release / music_rel_in_release
+    # 2) Music OGG (SFX wav files are tiny and stay wav)
+    ogg = RELEASE / "assets" / "audio" / "music_loop.ogg"
     run([
         str(UVX), "--with", "soundfile", "python", "-c",
         "import soundfile as sf; "
-        f"d, sr = sf.read(r'{music_wav}'); "
+        f"d, sr = sf.read(r'{MUSIC_WAV}'); "
         f"sf.write(r'{ogg}', d, sr, format='OGG', subtype='VORBIS')",
     ])
-    wav_copy = release / spec.music_rel
+    wav_copy = RELEASE / "assets" / "audio" / "music_loop.wav"
     if wav_copy.exists():
         wav_copy.unlink()
-    audio_gd = release / "scripts" / "autoload" / "audio.gd"
+    audio_gd = RELEASE / "scripts" / "autoload" / "audio.gd"
     audio_gd.write_text(
         audio_gd.read_text(encoding="utf-8").replace("music_loop.wav", "music_loop.ogg"),
         encoding="utf-8",
     )
 
-    # 3) Import + export (nothreads template, no COOP/COEP server needed).
-    run([str(GODOT), "--headless", "--path", str(release), "--import"], timeout=300)
-    (release / "build" / "web").mkdir(parents=True, exist_ok=True)
+    # 3) Import + export (nothreads WebGL2, no COOP/COEP server headers needed)
+    run([str(GODOT), "--headless", "--path", str(RELEASE), "--import"], timeout=300)
+    (RELEASE / "build" / "web").mkdir(parents=True, exist_ok=True)
     run([
-        str(GODOT), "--headless", "--path", str(release),
+        str(GODOT), "--headless", "--path", str(RELEASE),
         "--export-release", "Web", "build/web/index.html",
     ], timeout=300)
 
-    exported = release / "build" / "web"
+    exported = RELEASE / "build" / "web"
     if not (exported / "index.html").exists():
-        raise SystemExit(f"{spec.name}: export finished without build/web/index.html")
-    shutil.copytree(exported, web_out)
+        raise SystemExit("export finished without build/web/index.html")
+    shutil.copytree(exported, WEB_OUT)
 
-    # License/attribution next to the web build.
     for rel, target in (
-        (spec.license_rel, "LICENSE.txt"),
-        (spec.attribution_rel, "ATTRIBUTION.md"),
-        (spec.ofl_rel, "NotoSansKR-OFL.txt"),
+        ("assets/claw_and_blade/LICENSE.txt", "LICENSE.txt"),
+        ("assets/ATTRIBUTION.md", "ATTRIBUTION.md"),
+        ("assets/fonts/NotoSansKR-OFL.txt", "NotoSansKR-OFL.txt"),
     ):
-        src = project / rel
+        src = PROJECT / rel
         if not src.exists():
-            raise SystemExit(f"{spec.name}: missing {rel}")
-        shutil.copy2(src, web_out / target)
+            raise SystemExit(f"missing {rel}")
+        shutil.copy2(src, WEB_OUT / target)
 
-    print(f"\n[{spec.name}] Web build: {web_out}")
+    print("\nWeb build:")
     total = 0
     gzip_total = 0
-    for p in sorted(web_out.iterdir()):
-        if not p.is_file():
+    for path in sorted(WEB_OUT.iterdir()):
+        if not path.is_file():
             continue
-        size = p.stat().st_size
+        size = path.stat().st_size
         total += size
-        gz = len(gzip.compress(p.read_bytes(), compresslevel=9)) if p.stat().st_size > 50000 else 0
+        gz = len(gzip.compress(path.read_bytes(), compresslevel=9)) if size > 50000 else 0
         gzip_total += gz
         extra = f"  gzip {gz / 1024 / 1024:5.2f} MB" if gz else ""
-        print(f"  {p.name:28s} {size / 1024:9.1f} KB{extra}")
+        print(f"  {path.name:28s} {size / 1024:9.1f} KB{extra}")
     print(f"  {'TOTAL':28s} {total / 1024 / 1024:9.2f} MB  gzip {gzip_total / 1024 / 1024:.2f} MB")
-    print(f"  font subset: {(release / spec.font_rel).stat().st_size / 1024:.1f} KB")
-    print(f"  music ogg:   {ogg.stat().st_size / 1024:.1f} KB\n")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Build web releases for Claw & Blade Lab.")
-    parser.add_argument("--only", choices=sorted(SPECS.keys()), default=None)
-    args = parser.parse_args()
-    names = [args.only] if args.only else ["four-banners", "royal-banquet"]
-    for name in names:
-        build_project(SPECS[name])
+    print(f"  font subset: {(RELEASE / 'assets' / 'fonts' / 'NotoSansKR-Regular.ttf').stat().st_size / 1024:.1f} KB")
+    print(f"  music ogg:   {ogg.stat().st_size / 1024:.1f} KB")
 
 
 if __name__ == "__main__":

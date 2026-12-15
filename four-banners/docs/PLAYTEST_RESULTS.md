@@ -8,22 +8,22 @@
 
 ## 1. 검증 대상과 빌드
 
-| 항목 | 네 개의 깃발 (A) | 왕의 만찬 (B) |
-|---|---|---|
-| 엔진 | Godot 4.8, GL Compatibility | Godot 4.8, GL Compatibility |
-| 공개 주소 | <https://wbmaker2.github.io/claw-and-blade/> | <https://wbmaker2.github.io/claw-and-blade/royal-banquet/> |
-| 빌드 산출물 | `four-banners/build/web/` | `royal-banquet/build/web/` |
-| `index.pck` | 1,157.0 KB (1.13 MB) | 1,285.5 KB (1.26 MB) |
-| `index.wasm` | 31,262.1 KB (31.26 MB) | 31,262.1 KB (31.26 MB) |
-| 전체 | 32.01 MB | 32.14 MB |
-| gzip 합계(js+wasm+pck) | **10.21 MB** | **10.32 MB** |
-| 폰트 서브셋 | Noto Sans KR 372자 · 184.4 KB | 301자 · 167.0 KB |
-| 음악 | OGG Vorbis 179.8 KB (WAV 2.4 MB) | OGG Vorbis 179.8 KB |
-| 릴리스 정리 | `addons/godot_ai`, `_mcp_game_helper`, 테스트·문서 제외 | 동일 |
+| 항목 | 네 개의 깃발 |
+|---|---|
+| 저장소 | <https://github.com/WBmaker2/claw-and-blade> (단독 저장소) |
+| 공개 주소 | <https://wbmaker2.github.io/claw-and-blade/> |
+| 빌드 산출물 | `four-banners/build/web/` |
+| `index.pck` | 1,157.0 KB (1.13 MB) |
+| `index.wasm` | 31,262.1 KB (31.26 MB) |
+| 전체 | 32.01 MB |
+| gzip 합계(js+wasm+pck) | **10.21 MB** |
+| 폰트 서브셋 | Noto Sans KR 372자 · 184.4 KB |
+| 음악 | OGG Vorbis 179.8 KB (WAV 2.4 MB) |
+| 릴리스 정리 | `addons/godot_ai`, `_mcp_game_helper`, 테스트·문서 제외 |
 
-- `python3 tools/build_web.py`가 두 프로젝트를 모두 빌드하고, `tools/deploy_pages.sh`가 A를 사이트 루트, B를 `/royal-banquet/`에 올립니다.
+- `python3 tools/build_web.py`와 `tools/deploy_pages.sh`는 **네 개의 깃발만** 빌드해 이 저장소의 `gh-pages`에 배포합니다. (왕의 만찬은 별도 저장소 <https://github.com/WBmaker2/royal-banquet> · <https://wbmaker2.github.io/royal-banquet/>에서 관리합니다.)
 - 웹 릴리스는 nothreads WebGL2라 COOP/COEP 서버 헤더가 필요 없습니다.
-- A는 `PlayLog` 오토로드를 추가했고, 릴리스 빌드에서 `_mcp_game_helper`만 제거됩니다.
+- `PlayLog` 오토로드를 추가했고, 릴리스 빌드에서 `_mcp_game_helper`만 제거됩니다.
 
 ## 2. 자동 테스트 — 22개 통과, 실패 0
 
@@ -84,7 +84,7 @@
 
 ## 4. 웹 브라우저 검증 (ego-browser 2.3.1, Chromium)
 
-로컬 정적 서버 `http://127.0.0.1:8095/`(A 루트, `/royal-banquet/` B)에서 확인한 뒤 같은 구조로 GitHub Pages에 배포했습니다.
+로컬 정적 서버 `http://127.0.0.1:8095/`에서 확인한 뒤 GitHub Pages에 배포했습니다. (분리 전 로컬 QA에서는 같은 서버 아래 `/royal-banquet/`로 B도 함께 확인했으며, 그 기록은 왕의 만찬 저장소로 옮겼습니다.)
 
 ### 4-1. A — 1280×720, 실제 포인터 클릭
 
@@ -117,9 +117,9 @@
 
 ### 4-4. 공개 GitHub Pages 재검증
 
-- GitHub Pages 상태 `built`, A(<https://wbmaker2.github.io/claw-and-blade/>)와 B(<https://wbmaker2.github.io/claw-and-blade/royal-banquet/>) 모두 HTTP 200·타이틀 로드 확인.
-- **A 공개 빌드**: 첫 로드(기본 글자 1.0배, 기록 없음)에서 키보드만으로 타이틀 `Enter` → 5개 유언(울타리 21·21·20·24·30개, `Space`/`Enter`/`S`, 모달 `Enter`) → 최종 “측량 명인” `★ 15 / 15` → 오른쪽 화살표+`Enter`로 `처음으로` → 타이틀 `최고 기록 ★ 15 / 15`까지 완주했습니다.
-- **B 공개 빌드**: `/royal-banquet/` 타이틀 로드 → `Enter`로 시작 → `1·1·2·3·3·Enter`(빵 2·고기 1·포도 2 봉사) → “딱 맞는 한 상이야!” ★★★ → 2번째 상(손님 8명) 전환 확인.
+- GitHub Pages 상태 `built`, <https://wbmaker2.github.io/claw-and-blade/> HTTP 200·타이틀 로드 확인.
+- **공개 빌드**: 첫 로드(기본 글자 1.0배, 기록 없음)에서 키보드만으로 타이틀 `Enter` → 5개 유언(울타리 21·21·20·24·30개, `Space`/`Enter`/`S`, 모달 `Enter`) → 최종 “측량 명인” `★ 15 / 15` → 오른쪽 화살표+`Enter`로 `처음으로` → 타이틀 `최고 기록 ★ 15 / 15`까지 완주했습니다.
+- 왕의 만찬은 별도 저장소 <https://github.com/WBmaker2/royal-banquet> · <https://wbmaker2.github.io/royal-banquet/>로 분리했으며, 그쪽 검증 기록은 왕의 만찬 저장소의 `docs/PLAYTEST_RESULTS.md`에 있습니다.
 - 참고: 공개 Pages 재검증은 CDP 모바일 뷰포트에서 포인터 좌표가 어긋나는 자동화 환경 문제를 피해 **키보드 입력**으로 진행했습니다. 데스크톱 포인터 5개 유언 완주는 4-1의 로컬 빌드(동일 빌드 산출물)에서 확인했습니다.
 
 ### 4-3. 가문 문양 흑백 구분
@@ -127,15 +127,11 @@
 - 집 아래 배지, 유언장 행, 봉인 보고서 행에 가문 문양을 넣었습니다: **세라=방패, 엘린=나뭇잎, 로한=물결, 아르투르=왕관**.
 - 1280 화면을 흑백으로 변환한 이미지 `screenshots/v02-emblems-gray.png`와 배지 4개를 확대한 `screenshots/v02-emblems-gray-zoom.png`에서 네 문양의 실루엣(방패의 아래 뾰족함, 잎맥, 세 줄 물결, 세 봉우리 왕관)이 서로 다르게 보이는 것을 확인했습니다. 이름·가문 텍스트도 함께 표시됩니다. 흑백 변환은 자동 이미지 변환으로 확인한 것이며 색각 이상 참가자 대상 검증은 아닙니다.
 
-## 5. 왕의 만찬(B) 웹 빌드 스모크
+## 5. 자매 게임 왕의 만찬 (별도 저장소)
 
-| 항목 | 결과 |
-|---|---|
-| `/royal-banquet/` 로드 | 타이틀 “왕의 만찬”, 서브셋 폰트·에셋·버튼 정상 (로컬·공개 Pages 모두) |
-| `만찬 시작` 클릭 | 첫 번째 상 화면 진입(손님 4명, 빨강/초록 접시, 촛불) |
-| 1상 풀이 | 로컬: ＋ 클릭으로 빵 2 · 고기 1 · 포도 2 → `봉사하기` → ★★★ / 공개 Pages: 키보드 `1·1·2·3·3·Enter` → ★★★ |
-| 자동 진행 | 2번째 상(손님 8명)으로 전환, 조리법 카드·접시 초기화 확인 |
-| 사운드 | OGG 루프/효과음 로드에 오류 없음(소리는 자동화 환경에서 귀로 확인하지 않음) |
+- 왕의 만찬은 2026-12-15에 별도 저장소 <https://github.com/WBmaker2/royal-banquet>로 분리했습니다. 공개 주소는 <https://wbmaker2.github.io/royal-banquet/>입니다.
+- 왕의 만찬의 자동 테스트 15개, 로컬·공개 Pages 웹 검증, 스크린샷은 왕의 만찬 저장소의 `docs/PLAYTEST_RESULTS.md`와 `docs/screenshots/`에서 관리합니다.
+- 두 게임은 에셋과 분위기만 공유하며 진행·저장·배포가 독립되어 있습니다.
 
 ## 6. v0.1에서 이어지는 검증(요약)
 
@@ -163,10 +159,7 @@
 | `v02-hover-add.png`, `v02-hover-remove.png` | 새 울타리 금색 / 기존 울타리 주황·크림색 |
 | `v02-keyboard-cursor.png` | 키보드 커서 `Space`/`Enter` 라벨 |
 | `v02-emblems-gray.png`, `v02-emblems-gray-zoom.png` | 가문 문양 흑백 변환·배지 확대 |
-| `b02-title.png`, `b02-wave1-served.png`, `b02-wave2.png` | 왕의 만찬 웹 타이틀·1상 성공·2상 전환 |
 | `pages-v02-title.png` | 공개 Pages A 첫 실행 타이틀(최고 기록 없음, 기본 글자) |
-| `pages-v02-b-title.png` | 공개 Pages B 타이틀 |
-| `pages-v02-b-served.png`, `pages-v02-b-wave2.png` | 공개 Pages B 1상 ★★★ 성공·2상 전환(키보드) |
 
 ## 8. 관찰과 남은 위험
 
@@ -203,5 +196,5 @@
 
 ## 10. 결론
 
-- 자동 테스트 22/22, 실제 키 입력 5개 유언 완주(★ 15/15), 실제 포인터 웹 5개 유언 완주(★ 15/15), 1024×768+1.15배 5개 유언 완주, 기록 패널(복사·지우기·새 참가자), 왕의 만찬 웹 1상 성공, 공개 GitHub Pages A·B 재검증까지 통과했습니다.
+- 자동 테스트 22/22, 실제 키 입력 5개 유언 완주(★ 15/15), 실제 포인터 웹 5개 유언 완주(★ 15/15), 1024×768+1.15배 5개 유언 완주, 기록 패널(복사·지우기·새 참가자), 공개 GitHub Pages 재검증까지 통과했습니다. (자매 게임 왕의 만찬은 별도 저장소에서 관리·검증합니다.)
 - 실제 참가자 3~5명 테스트 전에는 학습 효과나 재미를 주장하지 않습니다.

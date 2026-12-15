@@ -5,3 +5,4 @@ build/
 export.cfg
 .mcp_*
 .DS_Store
+four-banners/docs/screenshots/*.import

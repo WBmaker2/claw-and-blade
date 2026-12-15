@@ -1,45 +1,40 @@
-# Claw & Blade Lab
+# 네 개의 깃발 (Claw & Blade Lab)
 
-**웹에서 실행**
-- 네 개의 깃발(본편): <https://wbmaker2.github.io/claw-and-blade/>
-- 왕의 만찬(프로토타입): <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>
+**웹에서 실행: <https://wbmaker2.github.io/claw-and-blade/>**
 
-`Claw & Blade – Medieval Asset Pack`으로 만드는 교육용 게임 프로젝트 모음입니다.
+`Claw & Blade – Medieval Asset Pack`으로 만든 **분수·넓이 측량 퍼즐**입니다.
+영주의 유언장에 적힌 분수대로 12×10 영지(120칸)를 네 가문의 땅으로 나눕니다. (v0.2 · 유언 5개 · 최대 ★ 15)
 
-| 단계 | 게임 | 상태 | 폴더 |
-|---|---|---|---|
-| Phase 1 | **왕의 만찬** — 비례 퍼즐 | v0.1 프로토타입 · 자가 QA · 웹 빌드·배포 | [`royal-banquet/`](royal-banquet/) |
-| Phase 2 | **네 개의 깃발** — 분수·넓이 측량 퍼즐 | **v0.2** · 유언 5개(15별) · 플레이 기록 · 문양 · 4:3+1.15 · 웹 배포 | [`four-banners/`](four-banners/) |
+> 이 저장소는 **네 개의 깃발 단독 저장소**입니다. 같은 에셋 팩으로 만든 자매 게임 **왕의 만찬**은 별도 저장소에서 관리합니다.
+> - 저장소: <https://github.com/WBmaker2/royal-banquet>
+> - 웹에서 실행: <https://wbmaker2.github.io/royal-banquet/>
+> - 두 게임은 에셋과 분위기만 공유하며 진행·저장·배포가 독립되어 있습니다.
 
-## 왜 두 개인가
-
-- **왕의 만찬**은 UI 아이콘만으로 완성되므로, 폰트·사운드·버튼·터치 파이프라인을 먼저 검증하는 2주 프로토타입입니다.
-- **네 개의 깃발**은 지도·건물·캐릭터를 모두 쓰는 본편입니다. B에서 UI 파이프라인을 검증한 뒤, 12×10 영지와 분수 유언·울타리 검증으로 구현했고 v0.2에서 유언 4·5, 로컬 플레이 기록, 가문 문양, 4:3+글자 1.15배 마감을 더했습니다.
-
-## 공통 도구
+## 실행
 
 ```bash
-python3 tools/prepare_assets.py        # 원본 팩 → royal-banquet/assets
-python3 tools/prepare_four_banners.py # 원본 팩 → four-banners/assets
-python3 tools/make_audio.py            # CC0 UI 톤 생성
-python3 tools/build_web.py             # 두 프로젝트 웹 릴리스 빌드 (--only four-banners|royal-banquet)
-bash tools/deploy_pages.sh             # gh-pages로 공동 배포 (A 루트, B /royal-banquet/)
+GODOT="/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot"
+"$GODOT" --path "/Volumes/ External Drive 256G/Dev2/godot/claw-and-blade/four-banners"
+```
+
+## 공통 도구 (이 저장소)
+
+```bash
+python3 tools/prepare_four_banners.py  # 원본 팩 → four-banners/assets
+python3 tools/build_web.py             # 네 개의 깃발 웹 릴리스 빌드
+bash tools/deploy_pages.sh             # 이 저장소 gh-pages로 배포
 ```
 
 원본 팩은 `/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade`에 있으며, 프로젝트에는 게임에 쓰는 파일만 정리해 넣습니다.
 
 ## 문서
 
-- [`royal-banquet/README.md`](royal-banquet/README.md)
-- [`royal-banquet/docs/IMPLEMENTATION_PLAN.md`](royal-banquet/docs/IMPLEMENTATION_PLAN.md)
-- [`royal-banquet/docs/ASSET_ANALYSIS.md`](royal-banquet/docs/ASSET_ANALYSIS.md)
-- [`royal-banquet/docs/UPDATELOG.md`](royal-banquet/docs/UPDATELOG.md)
-- [`four-banners/README.md`](four-banners/README.md)
-- [`four-banners/docs/IMPLEMENTATION_PLAN.md`](four-banners/docs/IMPLEMENTATION_PLAN.md)
+- [`four-banners/README.md`](four-banners/README.md) — 조작·규칙·플레이 기록·웹 빌드
+- [`four-banners/docs/IMPLEMENTATION_PLAN.md`](four-banners/docs/IMPLEMENTATION_PLAN.md) — v0.1~v0.2 구현 계획·결과
 - [`four-banners/docs/IMPLEMENTATION_PLAN_v0.2.md`](four-banners/docs/IMPLEMENTATION_PLAN_v0.2.md) — P0~P2 계획·결과
 - [`four-banners/docs/PLAYTEST.md`](four-banners/docs/PLAYTEST.md) — 사람 플레이 테스트 대본
 - [`four-banners/docs/PLAYTEST_RESULTS.md`](four-banners/docs/PLAYTEST_RESULTS.md) — 자가 QA·웹 검증·사람 테스트 표
-- [`four-banners/docs/UPDATELOG.md`](four-banners/docs/UPDATELOG.md)
+- [`four-banners/docs/UPDATELOG.md`](four-banners/docs/UPDATELOG.md) — 업데이트 내역
 
 ## 라이선스
 

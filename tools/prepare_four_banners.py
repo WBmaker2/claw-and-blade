@@ -17,7 +17,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = Path("/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade")
 DST = ROOT / "four-banners" / "assets"
-BANQUET = ROOT / "royal-banquet"
 
 COPIES: list[tuple[str, str]] = [
     # Houses (four claimant colours)
@@ -78,12 +77,29 @@ def main() -> None:
     for src_rel, dst_rel in COPIES:
         copy_file(SRC / src_rel, DST / dst_rel, manifest)
 
-    # Reuse the full Korean font and the CC0 tones already prepared for the
-    # first prototype. They are project assets, not pack redistribution.
+    # Fonts and CC0 tones are project assets already kept in this repository.
+    # Preserve them across asset-pack refreshes; no sibling repository needed.
     for name in ("NotoSansKR-Regular.ttf", "NotoSansKR-OFL.txt"):
-        copy_file(BANQUET / "assets" / "fonts" / name, DST / "fonts" / name, manifest)
-    for wav in sorted((BANQUET / "audio").glob("*.wav")):
-        copy_file(wav, DST / "audio" / wav.name, manifest)
+        existing = DST / "fonts" / name
+        if not existing.exists():
+            raise SystemExit(f"missing project font asset: {existing}")
+        manifest.append(
+            {
+                "source": "project asset",
+                "output": str(existing.relative_to(ROOT)),
+                "bytes": existing.stat().st_size,
+            }
+        )
+    audio_dir = DST / "audio"
+    if audio_dir.exists():
+        for wav in sorted(audio_dir.glob("*.wav")):
+            manifest.append(
+                {
+                    "source": "project asset",
+                    "output": str(wav.relative_to(ROOT)),
+                    "bytes": wav.stat().st_size,
+                }
+            )
 
     for name, dst_name in (("License.txt", "LICENSE.txt"), ("README.txt", "README.txt")):
         src = SRC / "Documentation" / name

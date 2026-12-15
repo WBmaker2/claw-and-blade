@@ -5,8 +5,9 @@
 > 플랫폼: 데스크톱 + 태블릿 (1280×720, 가로)
 > 언어: 한국어
 > 작성일: 2026-12-14
-> 업데이트: 2026-12-15 — **v0.2**: 유언 4·5(15별), 로컬 플레이 기록, 가문 문양·호버 색, 4:3+1.15, 왕의 만찬 웹 빌드
+> 업데이트: 2026-12-15 — **v0.2**: 유언 4·5(15별), 로컬 플레이 기록, 가문 문양·호버 색, 4:3+1.15, **왕의 만찬 별도 저장소 분리**
 > 상태: **v0.2 구현·자가 QA·웹 검증·공개 배포 완료, 실제 참여자 3~5인 테스트 전**
+> 자매 게임 왕의 만찬: 별도 저장소 <https://github.com/WBmaker2/royal-banquet> · <https://wbmaker2.github.io/royal-banquet/>
 > v0.2 계획·결과: [`IMPLEMENTATION_PLAN_v0.2.md`](IMPLEMENTATION_PLAN_v0.2.md)
 
 ---
@@ -143,7 +144,7 @@ four-banners/
 - 원본: `/Volumes/ External Drive 256G/Dev2/godot/ClawAndBlade`
 - 상위 `claw-and-blade/tools/prepare_four_banners.py`가 필요한 41개 파일만 `four-banners/assets`로 복사.
 - 집 4색(2×3칸), 성, 다리, 캐릭터 4+측량관, 종이/나무 배너, 초록 봉인 버튼, 종이/깃털/스크롤/잉크 아이콘, 나무/돌바닥.
-- 폰트는 `royal-banquet`에서 검증한 Noto Sans KR 전체(OFL), 사운드는 같은 CC0 톤을 재사용.
+- 폰트는 초기 프로토타입(왕의 만찬, 현재 별도 저장소)에서 검증한 Noto Sans KR 전체(OFL), 사운드는 같은 CC0 톤을 재사용.
 - 팩 라이선스: 개인·교육·상업 사용 가능. 원본 팩 재배포/AI 학습 금지. `assets/claw_and_blade/LICENSE.txt`.
 
 ## 7. 검증
@@ -195,7 +196,7 @@ four-banners/
 2. 1024×768보다 작은 4:3 기기·실제 태블릿 터치·색각 이상 참가자 검증.
 3. 플레이 테스트에서 가장 자주 막힌 지점 1개를 고친다.
 4. 그 결과에 따라 유언 6+ 확장(예: 남은 땅의 2/3, 넓이/둘레 보너스 별)을 결정한다.
-5. 변경 시 `python3 tools/build_web.py` 후 `bash tools/deploy_pages.sh`로 `gh-pages` 갱신(A 루트 + B `/royal-banquet/`).
+5. 변경 시 `python3 tools/build_web.py` 후 `bash tools/deploy_pages.sh`로 이 저장소의 `gh-pages` 갱신(네 개의 깃발만 배포).
 
 ## 9. 현재 상태
 
@@ -205,7 +206,7 @@ four-banners/
 - [x] v0.2: 로컬 플레이 기록(`PlayLog`, `RecordPanel`, 요약 복사, 새 참가자, 두 번 확인 지우기).
 - [x] v0.2: 가문 문양 4종(지도·유언장·봉인 보고서), 호버 제거 색 분리, 하단 상태 바 표시 수정.
 - [x] v0.2: 1024×768 + 글자 크게 1.15배 실측·포인터 5개 유언 완주(★ 15/15).
-- [x] v0.2: 왕의 만찬 웹 빌드·`/royal-banquet/` 공동 배포.
+- [x] v0.2: 왕의 만찬 웹 빌드(2026-12-15 별도 저장소 <https://github.com/WBmaker2/royal-banquet> · <https://wbmaker2.github.io/royal-banquet/>로 분리).
 - [x] 울타리/강/다리/집 flood-fill 검증.
 - [x] 지도·유언장·도구·측량·힌트·봉인 보고서·결과.
 - [x] 일시정지·설정·저장·최고 기록.
@@ -213,10 +214,10 @@ four-banners/
 - [x] 자가 QA로 세 유언 정답·실패·9별 결과 확인.
 - [x] 키보드 격자 커서와 키보드만으로 5개 유언 완주(★ 15/15), 일시정지 포커스 순환·기록 패널·타이틀 복귀.
 - [x] 플레이 테스트 대본 `docs/PLAYTEST.md`, 자가 QA 기록 `docs/PLAYTEST_RESULTS.md`.
-- [x] 웹 빌드(`tools/build_web.py`, 두 프로젝트)와 **브라우저 포인터 5개 유언 완주(★ 15/15)**.
+- [x] 웹 빌드(`tools/build_web.py`, 네 개의 깃발)와 **브라우저 포인터 5개 유언 완주(★ 15/15)**.
 - [x] 1024×768(4:3) + 1.15배 웹 검증, 기록 패널 요약 복사·새 참가자·지우기.
-- [x] 왕의 만찬 웹 스모크(1상 2/1/2 성공 → 2상 전환).
-- [x] 공개 웹 배포: <https://wbmaker2.github.io/claw-and-blade/> · <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>
+- [x] 왕의 만찬 웹 스모크(1상 2/1/2 성공 → 2상 전환) — 이후 왕의 만찬 저장소로 이전.
+- [x] 공개 웹 배포: <https://wbmaker2.github.io/claw-and-blade/> (왕의 만찬: <https://wbmaker2.github.io/royal-banquet/>)
 - [ ] 실제 참여자 3~5인 플레이 테스트(사람 손 QA 포함).
 - [ ] 작은 4:3 기기·실제 태블릿 터치·색각 이상 참가자 검증, 유언 6+ 확장 결정.
 

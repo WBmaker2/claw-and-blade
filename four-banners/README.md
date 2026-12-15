@@ -7,6 +7,8 @@
 - 화면: 1280×720, 가로 / 데스크톱·태블릿·웹
 - 언어: 한국어
 - 웹에서 실행: <https://wbmaker2.github.io/claw-and-blade/>
+- GitHub: <https://github.com/WBmaker2/claw-and-blade>
+- 자매 게임 **왕의 만찬**(별도 저장소): <https://github.com/WBmaker2/royal-banquet> · <https://wbmaker2.github.io/royal-banquet/>
 - 버전: **v0.2** — 유언 5개(15별), 로컬 플레이 기록, 가문 문양, 4:3+글자 1.15배 마감
 
 ## 실행
@@ -18,10 +20,10 @@ GODOT="/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot"
 
 ## 웹 빌드
 
-- 공개 주소: <https://wbmaker2.github.io/claw-and-blade/> (왕의 만찬은 <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>)
+- 공개 주소: <https://wbmaker2.github.io/claw-and-blade/> (이 저장소 전용)
 - 로컬 산출물: `build/web/` (저장소에는 `gh-pages` 브랜치로 배포)
-- 빌드: `python3 tools/build_web.py --only four-banners` (상위 `claw-and-blade` 폴더에서)
-- 배포: `bash tools/deploy_pages.sh`
+- 빌드: `python3 tools/build_web.py` (이 저장소 루트에서)
+- 배포: `bash tools/deploy_pages.sh` (이 저장소의 `gh-pages` 브랜치로 배포)
 - 웹 릴리스에서는 `addons/godot_ai`와 `_mcp_game_helper`를 제거하고, 폰트를 게임 문자열 372자로 서브셋(184.4KB), 음악을 OGG(179.8KB)로 바꿉니다. `index.pck` 1.13MB, `index.wasm` 31.26MB(gzip 9.08MB), 전체 gzip 약 **10.21MB**.
 - nothreads 빌드라 COOP/COEP 서버 헤더가 필요 없습니다.
 - **1024×768(4:3)** 에서는 16:9 콘텐츠를 1024×576으로 중앙 배치하고 위아래 96px 여백을 둡니다. 설정의 `글자 크게`(1.15배)와 함께 써도 타이틀·유언장·도구·봉인 보고서·최종 15/15·기록 패널이 잘리지 않는 것을 확인했습니다.
@@ -110,4 +112,4 @@ GODOT="/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot"
 - 아트: SPIRIT CLAW, *Claw & Blade v3.0*. 개인·교육·상업 사용 가능, 원본 팩 재배포/AI 학습 금지. `assets/claw_and_blade/LICENSE.txt` 참고.
 - 폰트: Noto Sans KR, SIL Open Font License 1.1. `assets/fonts/NotoSansKR-OFL.txt` 참고.
 - 사운드: 이 프로젝트에서 직접 합성한 CC0.
-- 팩 분석: [`../royal-banquet/docs/ASSET_ANALYSIS.md`](../royal-banquet/docs/ASSET_ANALYSIS.md)
+- 자매 게임 왕의 만찬 저장소의 팩 분석: <https://github.com/WBmaker2/royal-banquet/blob/main/docs/ASSET_ANALYSIS.md>

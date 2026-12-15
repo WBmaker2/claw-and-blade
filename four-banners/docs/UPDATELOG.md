@@ -2,6 +2,11 @@
 
 ## 2026-12-15
 
+- **왕의 만찬을 별도 저장소로 분리**
+  - 왕의 만찬을 새 GitHub 저장소 <https://github.com/WBmaker2/royal-banquet>로 옮기고, 공개 주소를 <https://wbmaker2.github.io/royal-banquet/>로 분리했습니다.
+  - 이 저장소(`claw-and-blade`)에서는 `royal-banquet/` 폴더, 왕의 만찬 전용 준비 도구(`prepare_assets.py`, `make_audio.py`), 공동 배포 설정을 제거했습니다. 이제 이 저장소는 **네 개의 깃발만** 빌드·배포합니다.
+  - `tools/build_web.py`와 `tools/deploy_pages.sh`는 네 개의 깃발만 빌드해 이 저장소의 `gh-pages` 루트에 배포합니다. `tools/prepare_four_banners.py`는 다른 저장소 없이 필요한 폰트·CC0 오디오를 자기 저장소 자산으로 유지합니다.
+  - 왕의 만찬 관련 스크린샷·검증 기록은 왕의 만찬 저장소의 `docs/PLAYTEST_RESULTS.md`, `docs/screenshots/`로 옮겼습니다. 이 저장소의 README와 계획 문서에는 별도 저장소·사이트 링크를 남겼습니다.
 - **키보드 격자 커서 추가**
   - 화살표 키로 12×10 지도의 칸 커서를 움직입니다.
   - `Space`는 커서 칸의 위 경계, `Enter`는 커서 칸의 왼쪽 경계를 긋거나 지웁니다. 오른쪽 경계는 오른쪽 칸에서 `Enter`, 아래 경계는 아래 칸에서 `Space`로 그어 모든 안쪽 경계를 그을 수 있습니다.
@@ -42,7 +47,7 @@
     - 실제 키 입력으로 5개 유언(울타리 21·21·20·24·30개) → ★ 15/15 → `다시 측량` 새 실행, 일시정지 `기록`·타이틀 복귀, 실패/힌트/측량/되돌리기/지우기 기록을 확인했습니다.
     - 웹 1280×720에서 실제 포인터로 5개 유언 ★ 15/15, 기록 패널 요약·복사·두 번 확인 지우기·새 참가자 P2를 확인했습니다.
     - 기록과 한계는 `docs/PLAYTEST_RESULTS.md`, 화면 증거는 `docs/screenshots/v02-*`에 있습니다.
-  - **공개 배포**: <https://wbmaker2.github.io/claw-and-blade/> 갱신, 왕의 만찬 웹 빌드는 <https://wbmaker2.github.io/claw-and-blade/royal-banquet/>에 함께 올렸습니다. 공개 주소에서 키보드만으로 5개 유언 → ★ 15/15, 타이틀 `최고 기록 ★ 15 / 15`를 확인했습니다.
+  - **공개 배포**: <https://wbmaker2.github.io/claw-and-blade/> 갱신. (당시 왕의 만찬 웹 빌드를 `/royal-banquet/`에 함께 올렸으나, 이후 왕의 만찬은 별도 저장소 <https://github.com/WBmaker2/royal-banquet> · <https://wbmaker2.github.io/royal-banquet/>로 분리했습니다.) 공개 주소에서 키보드만으로 5개 유언 → ★ 15/15, 타이틀 `최고 기록 ★ 15 / 15`를 확인했습니다.
   - 아직 실제 참여자 3~5인 플레이 테스트는 하지 않았습니다.
 
 ## 2026-12-14
