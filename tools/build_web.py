@@ -29,7 +29,7 @@ RELEASE = BUILD / "release-src"
 WEB_OUT = BUILD / "web"
 GLYPHS = BUILD / "glyphs.txt"
 GODOT = Path("/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot")
-UVX = Path("/Users/kimhongnyeon/.local/bin/uvx")
+UVX = Path.home() / ".local/bin/uvx"
 FONT_FULL = PROJECT / "assets" / "fonts" / "NotoSansKR-Regular.ttf"
 MUSIC_WAV = PROJECT / "assets" / "audio" / "music_loop.wav"
 
